@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: aquawise
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/chat
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: AUTH_SESSION_SECRET
+        generateValue: true
+      - key: BREVO_API_KEY
+        sync: false
+      - key: OTP_FROM_EMAIL
+        sync: false
+      - key: OTP_FROM_NAME
+        value: AquaWise Security
