@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f8f9;
+  --foreground: #0f172a;
+  --ocean-teal: #0b3c49;
+  --aqua-glow: #00b4d8;
+  --mint-impact: #10b981;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Plus Jakarta Sans", "Outfit", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html,
+body {
+  background-color: #f4f8f9;
+  color: #0f172a;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle atmospheric water-canvas mesh */
+.hydro-canvas-bg {
+  background-color: #f4f8f9;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(0, 180, 216, 0.08) 0px, transparent 50%),
+    radial-gradient(at 92% 12%, rgba(16, 185, 129, 0.07) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(11, 60, 73, 0.05) 0px, transparent 55%);
+}
+
+/* GPU-accelerated ambient header wave & tank ripple animations */
+@keyframes wave-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4%, 2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wave-drift-reverse {
+  0% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, -2px, 0);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
+@keyframes hydro-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes card-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-wave-drift {
+  animation: wave-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-drift-reverse {
+  animation: wave-drift-reverse 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-card-rise {
+  animation: card-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hydro-shimmer-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.hydro-shimmer-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 180, 216, 0.16) 50%,
+    transparent 100%
+  );
+  animation: hydro-shimmer 1.8s ease-in-out infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-drift,
+  .animate-wave-drift-reverse,
+  .animate-card-rise,
+  .hydro-shimmer-track::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Prose / Markdown styling inside assistant chat bubbles */
+.aquawise-markdown {
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: #1e293b;
+}
+
+.aquawise-markdown h1,
+.aquawise-markdown h2,
+.aquawise-markdown h3 {
+  color: #0b3c49;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-top: 0.9rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.aquawise-markdown h3 {
+  font-size: 0.98rem;
+}
+
+.aquawise-markdown p {
+  margin-bottom: 0.6rem;
+}
+
+.aquawise-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.aquawise-markdown ul,
+.aquawise-markdown ol {
+  margin: 0.4rem 0 0.65rem 1.25rem;
+  padding-left: 0.25rem;
+}
+
+.aquawise-markdown ul {
+  list-style-type: disc;
+}
+
+.aquawise-markdown ol {
+  list-style-type: decimal;
+}
+
+.aquawise-markdown li {
+  margin-bottom: 0.28rem;
+}
+
+.aquawise-markdown strong {
+  color: #0b3c49;
+  font-weight: 600;
+}
+
+.aquawise-markdown blockquote {
+  border-left: 3px solid #00b4d8;
+  background-color: #ecfeff;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0 0.625rem 0.625rem 0;
+  margin: 0.55rem 0 0.75rem 0;
+  font-size: 0.85rem;
+  color: #0b3c49;
+}
+
+.aquawise-markdown code {
+  background-color: #e2e8f0;
+  color: #0b3c49;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+}
+
+.aquawise-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.65rem 0;
+  font-size: 0.83rem;
+}
+
+.aquawise-markdown th,
+.aquawise-markdown td {
+  border: 1px solid #cbd5e1;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.aquawise-markdown th {
+  background-color: #ecfeff;
+  color: #0b3c49;
+  font-weight: 600;
+}
